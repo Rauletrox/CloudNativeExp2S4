@@ -63,5 +63,5 @@ jobs:
               -e DB_USERNAME="${{ secrets.DB_USERNAME }}" \
               -e DB_PASSWORD="${{ secrets.DB_PASSWORD }}" \
               -e SERVER_PORT="${{ secrets.SERVER_PORT }}" \
-              -v /home/ec2-user/wallets/Wallet_cloudnativeapp:/app/wallet:ro \
+              -v /home/ubuntu/wallets/Wallet_cloudnativeapp:/app/wallet:ro \
               ${{ env.IMAGE_NAME }}
