@@ -138,6 +138,22 @@ Respuesta ejemplo:
 
 Este endpoint genera un archivo CSV descargable con todas las inscripciones registradas. El archivo se envía con encabezado `Content-Disposition: attachment` para que el navegador o cliente HTTP lo descargue como archivo físico.
 
+### 8. Subir resumen de inscripción a S3
+
+`POST /api/inscripciones/{id}/resumen-s3`
+
+### 9. Actualizar resumen de inscripción en S3
+
+`PUT /api/inscripciones/{id}/resumen-s3`
+
+### 10. Descargar resumen de inscripción desde S3
+
+`GET /api/inscripciones/{id}/resumen-s3`
+
+### 11. Eliminar resumen de inscripción desde S3
+
+`DELETE /api/inscripciones/{id}/resumen-s3`
+
 ## Variables de entorno necesarias
 
 La aplicacion usa variables de entorno para conectarse a Oracle Cloud:
@@ -147,6 +163,8 @@ export DB_URL=jdbc:oracle:thin:@servidor:1521/servicio
 export DB_USERNAME=usuario
 export DB_PASSWORD=clave
 export SERVER_PORT=8080
+export AWS_REGION=us-east-1
+export S3_BUCKET_NAME=mi-bucket-resumenes
 ```
 
 ## Ejecucion local
@@ -208,6 +226,8 @@ El workflow `.github/workflows/deploy.yml` realiza lo siguiente cuando se hace p
 - `DB_USERNAME`
 - `DB_PASSWORD`
 - `SERVER_PORT` con valor `8080`
+- `AWS_REGION`
+- `S3_BUCKET_NAME`
 
 ## Pasos simples para desplegar en EC2
 

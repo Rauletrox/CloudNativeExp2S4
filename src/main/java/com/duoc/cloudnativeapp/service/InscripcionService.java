@@ -49,6 +49,13 @@ public class InscripcionService {
                 .toList();
     }
 
+    public InscripcionResumenDTO obtenerResumenPorId(Long inscripcionId) {
+        Inscripcion inscripcion = inscripcionRepository.findResumenById(inscripcionId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Inscripcion no encontrada"));
+
+        return convertirAResumenDTO(inscripcion);
+    }
+
     public byte[] exportarCsv() {
         StringBuilder csv = new StringBuilder();
         csv.append("inscripcion_id,estudiante,fecha_inscripcion,cursos,total_pagar\n");
