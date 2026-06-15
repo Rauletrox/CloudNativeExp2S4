@@ -49,13 +49,13 @@ jobs:
           username: ${{ secrets.USER_SERVER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
-            docker login -u "${{ secrets.DOCKERHUB_USERNAME }}" -p "${{ secrets.DOCKERHUB_TOKEN }}"
-            docker pull ${{ env.IMAGE_NAME }}
-            if [ "$(docker ps -aq -f name=${{ env.CONTAINER_NAME }})" ]; then
-              docker stop ${{ env.CONTAINER_NAME }} || true
-              docker rm ${{ env.CONTAINER_NAME }} || true
+            sudo docker login -u "${{ secrets.DOCKERHUB_USERNAME }}" -p "${{ secrets.DOCKERHUB_TOKEN }}"
+            sudo docker pull ${{ env.IMAGE_NAME }}
+            if [ "$(sudo docker ps -aq -f name=${{ env.CONTAINER_NAME }})" ]; then
+              sudo docker stop ${{ env.CONTAINER_NAME }} || true
+              sudo docker rm ${{ env.CONTAINER_NAME }} || true
             fi
-            docker run -d \
+            sudo docker run -d \
               --name ${{ env.CONTAINER_NAME }} \
               --restart unless-stopped \
               -p 8080:8080 \
@@ -63,5 +63,7 @@ jobs:
               -e DB_USERNAME="${{ secrets.DB_USERNAME }}" \
               -e DB_PASSWORD="${{ secrets.DB_PASSWORD }}" \
               -e SERVER_PORT="${{ secrets.SERVER_PORT }}" \
+              -e AWS_REGION="${{ secrets.AWS_REGION }}" \
+              -e S3_BUCKET_NAME="${{ secrets.S3_BUCKET_NAME }}" \
               -v /home/ubuntu/wallets/Wallet_cloudnativeapp:/app/wallet:ro \
               ${{ env.IMAGE_NAME }}
